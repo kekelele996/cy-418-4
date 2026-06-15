@@ -1,6 +1,7 @@
 from pydantic import BaseModel
+from datetime import datetime
 from src.constants.risk import RiskLevel
-from src.constants.contract import ClauseType
+from src.constants.contract import ClauseType, ReviewTaskStatus
 
 class ReviewCreate(BaseModel):
     document_id: int
@@ -12,9 +13,19 @@ class RiskItemOut(BaseModel):
     description: str
     suggestion: str
 
-class ReviewOut(BaseModel):
+class ReviewTaskOut(BaseModel):
     id: int
     document_id: int
+    status: ReviewTaskStatus
+    progress: int
     risk_level: RiskLevel
     summary: str
+    error_message: str
+    created_at: datetime
+    completed_at: datetime | None
+
+class ReviewSubmitOut(BaseModel):
+    task_id: int
+    status: ReviewTaskStatus
+    message: str
 

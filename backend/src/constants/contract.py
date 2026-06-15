@@ -8,6 +8,12 @@ class ClauseType(StrEnum):
     PAYMENT = "payment"
     OTHER = "other"
 
+class ReviewTaskStatus(StrEnum):
+    PENDING = "pending"
+    PROCESSING = "processing"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
 CLAUSE_KEYWORDS = {
     ClauseType.BREACH: ["违约", "赔偿"],
     ClauseType.IP: ["知识产权", "著作权", "专利"],
